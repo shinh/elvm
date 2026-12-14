@@ -429,11 +429,10 @@ The modifications are described in the [GrassVM](https://github.com/woodrush/gra
 The [GNU find](https://www.gnu.org/software/findutils/) backend was contributed by [@ogiekako](https://github.com/ogiekako/).
 
 This backend compiles a program into a single shell script, which is nothing but
-a few `find` invocations, each of which in turn `-exec`s only more `find`. All
-program state lives as files in a scratch directory. See the
-[commit message](https://github.com/shinh/elvm/commit/4e42a7103583eae2edf0f1df35f0649c94354340)
-for details. It is very slow, so only a subset of tests runs by default. Run
-more (very slowly) with `FULL=1 make gnufind`.
+a sequence of `find` invocations, each of which in turn `-exec`s only more
+`find`. All program state lives as files in a scratch directory. See the header
+comment in [target/gnufind.c](target/gnufind.c) for details. Only a subset of
+tests runs by default; run the slower tests with `FULL=1 make gnufind`.
 
 The scratch directory's parent can be overridden with `GF_TMPDIR` (or
 `TMPDIR`); by default an in-memory filesystem (`/dev/shm`) is preferred when
